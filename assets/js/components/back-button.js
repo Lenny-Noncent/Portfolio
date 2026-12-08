@@ -4,7 +4,7 @@
 
 // ###################################### Callable Functions ######################################
 
-export function initBackButtons(selector = ".btn-back") {
+export function initBackButtons(selector = "[data-back-history]") {
 
     // Get elements
     const buttons = document.querySelectorAll(selector);

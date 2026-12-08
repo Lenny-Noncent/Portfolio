@@ -35,9 +35,7 @@
 <template id="navigation-template">
     <a href="#top-marker">Projet</a>
     <a href="#spider-marker">Araignée</a>
-    <a href="#framework-marker">Architecture</a>
-    <a href="#solvers-marker">Solveurs</a>
-    <a href="#constraints-marker">Contraintes</a>
+    <a href="#framework-marker">Framework</a>
     <a href="#skills-marker">Compétences</a>
 </template>
 
@@ -76,7 +74,7 @@
 
             <!-- Background -->
             <div class="section-background">
-                <div class="bg-fx-glow" style="--fx-x: -10%; --fx-y: 80%; --fx-rx: 90%; --fx-ry: 50%; --fx-intensity: 20%"></div>
+                <div class="bg-fx-glow" style="--fx-x: -10%; --fx-y: 80%; --fx-rx: 90%; --fx-ry: 50%; --fx-intensity: 15%"></div>
             </div>
 
             <!-- Section Container -->
@@ -96,32 +94,32 @@
                 <!-- Frame Pipeline -->
                 <div class="box spotlight" data-appear="fromBottomSmoothed">
                     <h3 class="eyebrow">Pipeline d'une frame</h3>
-                    <ol class="ik-pipeline">
-                        <li class="ik-pipeline-step tile">
+                    <ol class="pipeline">
+                        <li class="pipeline-step tile">
                             <span class="icon-badge">01</span>
-                            <span class="ik-pipeline-step-name">SpiderIKController</span>
-                            <span class="ik-pipeline-step-description">
+                            <span class="pipeline-step-name">SpiderIKController</span>
+                            <span class="pipeline-step-description">
                                 Lit les entrées du joueur et fait avancer et tourner l'araignée en détectant les obstacles devant elle.
                             </span>
                         </li>
-                        <li class="ik-pipeline-step tile">
+                        <li class="pipeline-step tile">
                             <span class="icon-badge">02</span>
-                            <span class="ik-pipeline-step-name">SpiderIK</span>
-                            <span class="ik-pipeline-step-description">
+                            <span class="pipeline-step-name">SpiderIK</span>
+                            <span class="pipeline-step-description">
                                 Orchestre le cycle de pas de toutes les pattes et aligne le corps sur la surface.
                             </span>
                         </li>
-                        <li class="ik-pipeline-step tile">
+                        <li class="pipeline-step tile">
                             <span class="icon-badge">03</span>
-                            <span class="ik-pipeline-step-name">SpiderIKLeg</span>
-                            <span class="ik-pipeline-step-description">
+                            <span class="pipeline-step-name">SpiderIKLeg</span>
+                            <span class="pipeline-step-description">
                                 Cherche où poser sa patte, décide quand faire un pas et la déplace en arc jusqu'à sa nouvelle position.
                             </span>
                         </li>
-                        <li class="ik-pipeline-step tile">
+                        <li class="pipeline-step tile">
                             <span class="icon-badge">04</span>
-                            <span class="ik-pipeline-step-name">IKSolver & Contraintes</span>
-                            <span class="ik-pipeline-step-description">
+                            <span class="pipeline-step-name">IKSolver & Contraintes</span>
+                            <span class="pipeline-step-description">
                                 Calculent la rotation de chaque articulation pour que la patte atteigne sa cible, 
                                 sans dépasser les limites de rotation fixées pour chacune.
                             </span>
@@ -145,13 +143,13 @@
                         <div class="grid" style="--grid-min: 24rem; --grid-gap: 3rem">
                             <figure class="diagram">
                                 <img src="../../assets/projects/inverse-kinematics-unity/diagrams/arc-cast-ground.svg" width="560" height="403"
-                                     alt="Arc cast sur un sol plat : le pied se pose au sol devant l'araignée">
-                                <figcaption>Sol plat : le pied se pose devant</figcaption>
+                                     alt="Arc cast sur un sol plat : la patte se pose au sol devant l'araignée">
+                                <figcaption>Sol plat : la patte se pose devant</figcaption>
                             </figure>
                             <figure class="diagram">
                                 <img src="../../assets/projects/inverse-kinematics-unity/diagrams/arc-cast-wall.svg" width="560" height="403"
                                      alt="Arc cast face à un mur : le haut de l'arc touche le mur en premier">
-                                <figcaption>Mur devant : le pied se pose sur le mur</figcaption>
+                                <figcaption>Mur devant : la patte se pose sur le mur</figcaption>
                             </figure>
                         </div>
                         <ul class="legend">
@@ -167,18 +165,18 @@
                     <div data-appear="fromLeftSmoothed">
                         <h3 class="block-title"><span class="block-index">1.2</span>Démarche procédurale</h3>
                         <ul class="list">
-                            <li>Le <strong>cycle de pas</strong> avance avec la distance parcourue et la rotation, pas avec le temps : la cadence suit naturellement la vitesse.</li>
-                            <li>Les pattes sont réparties en <strong>groupes déphasés</strong> qui lèvent le pied à tour de rôle, ce qui donne une démarche alternée. Le système fonctionne pour n'importe quel nombre de pattes.</li>
-                            <li>Un <strong>pas d'urgence</strong> se déclenche si un pied est trop loin, et les pattes reviennent au repos quand l'araignée s'arrête.</li>
+                            <li>Le <strong>cycle de pas</strong> avance avec la distance parcourue et la rotation, et non avec le temps. Ainsi, la cadence s'adapte naturellement à la vitesse de l'araignée.</li>
+                            <li>Les pattes sont réparties en <strong>groupes déphasés</strong>, qui se lèvent à tour de rôle pour donner une démarche alternée. Le système fonctionne quel que soit le nombre de pattes.</li>
+                            <li>Un <strong>pas d'urgence</strong> se déclenche si une patte s'éloigne trop de sa position idéale, et les pattes reviennent au repos quand l'araignée s'arrête.</li>
                         </ul>
                     </div>
 
                     <figure class="media-figure" data-appear="fromRightSmoothed">
                         <div class="media-frame">
                             <img src="../../assets/projects/inverse-kinematics-unity/images/spider-procedural-walk.gif" width="801" height="451" loading="lazy"
-                                 alt="Vue de dessus : l'araignée marche et tourne, ses pattes alternent par groupes">
+                                 alt="Vue de dessus : l'araignée avance et tourne, chaque patte s'écarte de sa position de repos puis y revient en un pas">
                         </div>
-                        <figcaption>Vue de dessus : les deux groupes de pattes lèvent le pied à tour de rôle.</figcaption>
+                        <figcaption>Position de repos de chaque patte (rouge) et position actuelle (jaune).</figcaption>
                     </figure>
                 </div>
 
@@ -211,7 +209,7 @@
                                 <img src="../../assets/projects/inverse-kinematics-unity/images/spider-surface-normals.gif" width="800" height="450" loading="lazy"
                                      alt="Gizmos des normales mesurées autour de l'araignée pendant qu'elle aborde une pente">
                             </div>
-                            <figcaption>Normales mesurées (flèches bleues) : le corps s'incline avant d'atteindre la pente.</figcaption>
+                            <figcaption>Normales échantillonnées, teintées selon leur poids (bleu), et normale moyenne (magenta).</figcaption>
                         </figure>
                     </div>
                 </div>
@@ -219,103 +217,16 @@
             </div>
         </div>
 
-        <!--====================================-->
-        <!-- SECTION: IK FRAMEWORK ARCHITECTURE -->
-        <!--====================================-->
+        <!--=======================-->
+        <!-- SECTION: IK FRAMEWORK -->
+        <!--=======================-->
         <div id="framework-marker"></div>
         <div class="section project-section">
 
-            <!-- Section Container -->
-            <div class="section-container">
-
-                <!-- Section Head -->
-                <div class="section-head" data-appear="fromBottom">
-                    <span class="eyebrow">// 02. Architecture</span>
-                    <h2 class="text-gradient">Architecture du framework IK</h2>
-                    <p class="prose">
-                        Le framework sépare <strong>résolution</strong>, <strong>données</strong> et <strong>contraintes</strong>. Grâce à ce découpage, 
-                        les solveurs sont interchangeables, et il est possible d'ajouter un nouveau solveur ou un nouveau type de contrainte sans modifier le reste du code.
-                    </p>
-                </div>
-
-                <!-- Architecture: one box per layer -->
-                <div class="grid" data-appear-stagger="150">
-
-                    <!-- Layer: Solving -->
-                    <div class="box spotlight" data-appear="fromBottomSmoothed">
-                        <h3 class="eyebrow">Résolution</h3>
-                        <ul class="ik-architecture-classes">
-                            <li class="ik-architecture-class tile">
-                                <span class="ik-architecture-class-name">IKSolver</span>
-                                <span class="ik-architecture-class-description">Oriente les articulations pour que l'effecteur atteigne la cible</span>
-                            </li>
-                            <li class="ik-architecture-class tile">
-                                <span class="ik-architecture-class-name">CCDIK</span>
-                                <span class="ik-architecture-class-description">Solveur CCD</span>
-                            </li>
-                            <li class="ik-architecture-class tile">
-                                <span class="ik-architecture-class-name">JacobianIK</span>
-                                <span class="ik-architecture-class-description">Solveur Jacobien</span>
-                            </li>
-                            <li class="ik-architecture-class tile">
-                                <span class="ik-architecture-class-name">FabrikIK</span>
-                                <span class="ik-architecture-class-description">Solveur FABRIK</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <!-- Layer: Data -->
-                    <div class="box spotlight" data-appear="fromBottomSmoothed">
-                        <h3 class="eyebrow">Données</h3>
-                        <ul class="ik-architecture-classes">
-                            <li class="ik-architecture-class tile">
-                                <span class="ik-architecture-class-name">IKData</span>
-                                <span class="ik-architecture-class-description">Décrit la chaîne d'articulations à résoudre</span>
-                            </li>
-                            <li class="ik-architecture-class tile">
-                                <span class="ik-architecture-class-name">IKJointData</span>
-                                <span class="ik-architecture-class-description">Décrit une articulation et sa contrainte éventuelle</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <!-- Layer: Constraints -->
-                    <div class="box spotlight" data-appear="fromBottomSmoothed">
-                        <h3 class="eyebrow">Contraintes</h3>
-                        <ul class="ik-architecture-classes">
-                            <li class="ik-architecture-class tile is-abstract">
-                                <span class="ik-architecture-class-name">IKJointConstraint</span>
-                                <span class="ik-architecture-class-description">Base commune à toutes les contraintes</span>
-                            </li>
-                            <li class="ik-architecture-class tile">
-                                <span class="ik-architecture-class-name">IKHingeConstraint</span>
-                                <span class="ik-architecture-class-description">Charnière</span>
-                            </li>
-                            <li class="ik-architecture-class tile">
-                                <span class="ik-architecture-class-name">IKSwingTwistConstraint</span>
-                                <span class="ik-architecture-class-description">Rotule</span>
-                            </li>
-                            <li class="ik-architecture-class tile">
-                                <span class="ik-architecture-class-name">IKFixedConstraint</span>
-                                <span class="ik-architecture-class-description">Bloquée</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                </div>
-
-            </div>
-        </div>
-
-        <!--==================-->
-        <!-- SECTION: SOLVERS -->
-        <!--==================-->
-        <div id="solvers-marker"></div>
-        <div class="section project-section">
-
             <!-- Background -->
             <div class="section-background">
-                <div class="bg-fx-glow" style="--fx-x: 110%; --fx-y: 50%; --fx-rx: 55%; --fx-ry: 100%"></div>
+                <div class="bg-fx-glow" style="--fx-x: 110%; --fx-y: 50%; --fx-rx: 55%; --fx-ry: 35%; --fx-intensity: 15%"></div>
+                <div class="bg-fx-glow" style="--fx-x: -10%; --fx-y: 100%; --fx-rx: 55%; --fx-ry: 40%; --fx-intensity: 15%"></div>
             </div>
 
             <!-- Section Container -->
@@ -323,104 +234,175 @@
 
                 <!-- Section Head -->
                 <div class="section-head" data-appear="fromBottom">
-                    <span class="eyebrow">// 03. Solveurs</span>
-                    <h2 class="text-gradient">Les trois solveurs</h2>
+                    <span class="eyebrow">// 02. Framework</span>
+                    <h2 class="text-gradient">Le framework IK</h2>
                     <p class="prose">
-                        Le solveur peut s'appuyer sur trois méthodes de calcul différentes, toutes implémentées from scratch.
-                        La méthode se change directement depuis l'inspecteur, sans modifier la scène ni la chaîne d'articulations.
+                        Derrière chaque mouvement de l'araignée se trouve le framework IK, le <strong>cœur du projet</strong>. 
+                        Il calcule la rotation de chaque articulation pour que l'extrémité d'une chaîne atteigne sa cible. Conçu 
+                        indépendamment de l'araignée, il peut être <strong>réutilisé sur n'importe quelle chaîne</strong>.
                     </p>
                 </div>
 
-                <!-- Solver Boxes + Comparison -->
-                <div class="split">
-
-                    <!-- Solver Boxes (one per row): name + how the algorithm works -->
-                    <div class="grid cols-1" style="--grid-gap: 1.5rem" data-appear-stagger="150">
-                        <div class="box spotlight" data-appear="fromLeftSmoothed">
-                            <div class="box-head"><h3 class="box-title">CCD</h3></div>
-                            <p class="box-text">
-                                Ajuste chaque articulation une par une, de la fin vers la base, pour orienter l'extrémité vers la cible.
-                            </p>
-                        </div>
-                        <div class="box spotlight" data-appear="fromLeftSmoothed">
-                            <div class="box-head"><h3 class="box-title">Jacobien</h3></div>
-                            <p class="box-text">
-                                Utilise une matrice de dérivées pour déplacer toutes les articulations en même temps, par petits pas, jusqu'à la cible.
-                            </p>
-                        </div>
-                        <div class="box spotlight" data-appear="fromLeftSmoothed">
-                            <div class="box-head"><h3 class="box-title">FABRIK</h3></div>
-                            <p class="box-text">
-                                Déplace directement les articulations vers la cible puis vers la base, en gardant la longueur des segments, sans calculer d'angles.
-                            </p>
-                        </div>
+                <!-- Block 2.1: Architecture -->
+                <div class="block" id="architecture">
+                    <div data-appear="fromBottomSmoothed">
+                        <h3 class="block-title"><span class="block-index">2.1</span>Architecture</h3>
+                        <p class="prose">
+                            Le framework sépare <strong>résolution</strong>, <strong>données</strong> et <strong>contraintes</strong>. Grâce à ce découpage,
+                            les solveurs sont interchangeables, et il est possible d'ajouter un nouveau solveur ou un nouveau type de contrainte sans modifier le reste du code.
+                        </p>
                     </div>
 
-                    <!-- Solvers Comparison -->
-                    <figure class="media-figure" data-appear="fromRightSmoothed">
-                        <div class="media-frame">
-                            <img src="../../assets/projects/inverse-kinematics-unity/images/solvers-comparison.gif" width="800" height="450" loading="lazy"
-                                 alt="Les trois bras CCD, Jacobienne et FABRIK suivent la même cible">
+                    <!-- Architecture: one box per layer -->
+                    <div class="grid" data-appear-stagger="150">
+
+                        <!-- Layer: Solving -->
+                        <div class="box spotlight" data-appear="fromBottomSmoothed">
+                            <h4 class="eyebrow">Résolution</h4>
+                            <ul class="ik-architecture-classes">
+                                <li class="ik-architecture-class tile">
+                                    <span class="ik-architecture-class-name">IKSolver</span>
+                                    <span class="ik-architecture-class-description">Oriente les articulations pour que l'effecteur atteigne la cible</span>
+                                </li>
+                                <li class="ik-architecture-class tile">
+                                    <span class="ik-architecture-class-name">CCDIK</span>
+                                    <span class="ik-architecture-class-description">Solveur CCD</span>
+                                </li>
+                                <li class="ik-architecture-class tile">
+                                    <span class="ik-architecture-class-name">JacobianIK</span>
+                                    <span class="ik-architecture-class-description">Solveur Jacobien</span>
+                                </li>
+                                <li class="ik-architecture-class tile">
+                                    <span class="ik-architecture-class-name">FabrikIK</span>
+                                    <span class="ik-architecture-class-description">Solveur FABRIK</span>
+                                </li>
+                            </ul>
                         </div>
-                        <figcaption>Trois bras identiques, un solveur chacun, qui suivent la même cible.</figcaption>
-                    </figure>
-                </div>
 
-            </div>
-        </div>
-
-        <!--======================-->
-        <!-- SECTION: CONSTRAINTS -->
-        <!--======================-->
-        <div id="constraints-marker"></div>
-        <div class="section project-section">
-
-            <!-- Background -->
-            <div class="section-background">
-                <div class="bg-fx-glow" style="--fx-x: -10%; --fx-y: 100%; --fx-rx: 55%; --fx-ry: 70%"></div>
-            </div>
-
-            <!-- Section Container -->
-            <div class="section-container">
-
-                <!-- Section Head -->
-                <div class="section-head" data-appear="fromBottom">
-                    <span class="eyebrow">// 04. Contraintes</span>
-                    <h2 class="text-gradient">Contraintes articulaires</h2>
-                    <p class="prose">
-                        Sans contraintes, une articulation peut tourner librement et se plier de manière irréaliste. 
-                        Chaque articulation peut donc recevoir une contrainte qui limite ses rotations. 
-                        Elle se règle directement dans l'inspecteur et peut être visualisée dans la scène.
-                    </p>
-                </div>
-
-                <!-- Constraint Boxes -->
-                <div class="grid cols-3" data-appear-stagger="150">
-                    <div class="box spotlight" data-appear="fromBottomSmoothed">
-                        <div class="box-head">
-                            <h3 class="box-title">Charnière</h3>
-                            <p class="box-subtitle">IKHingeConstraint</p>
+                        <!-- Layer: Data -->
+                        <div class="box spotlight" data-appear="fromBottomSmoothed">
+                            <h4 class="eyebrow">Données</h4>
+                            <ul class="ik-architecture-classes">
+                                <li class="ik-architecture-class tile">
+                                    <span class="ik-architecture-class-name">IKData</span>
+                                    <span class="ik-architecture-class-description">Décrit la chaîne d'articulations à résoudre</span>
+                                </li>
+                                <li class="ik-architecture-class tile">
+                                    <span class="ik-architecture-class-name">IKJointData</span>
+                                    <span class="ik-architecture-class-description">Décrit une articulation et sa contrainte éventuelle</span>
+                                </li>
+                            </ul>
                         </div>
-                        <p class="box-text">Limite la rotation à un seul axe, entre deux angles.</p>
-                    </div>
-                    <div class="box spotlight" data-appear="fromBottomSmoothed">
-                        <div class="box-head">
-                            <h3 class="box-title">Rotule</h3>
-                            <p class="box-subtitle">IKSwingTwistConstraint</p>
+
+                        <!-- Layer: Constraints -->
+                        <div class="box spotlight" data-appear="fromBottomSmoothed">
+                            <h4 class="eyebrow">Contraintes</h4>
+                            <ul class="ik-architecture-classes">
+                                <li class="ik-architecture-class tile is-abstract">
+                                    <span class="ik-architecture-class-name">IKJointConstraint</span>
+                                    <span class="ik-architecture-class-description">Base commune à toutes les contraintes</span>
+                                </li>
+                                <li class="ik-architecture-class tile">
+                                    <span class="ik-architecture-class-name">IKHingeConstraint</span>
+                                    <span class="ik-architecture-class-description">Charnière</span>
+                                </li>
+                                <li class="ik-architecture-class tile">
+                                    <span class="ik-architecture-class-name">IKSwingTwistConstraint</span>
+                                    <span class="ik-architecture-class-description">Rotule</span>
+                                </li>
+                                <li class="ik-architecture-class tile">
+                                    <span class="ik-architecture-class-name">IKFixedConstraint</span>
+                                    <span class="ik-architecture-class-description">Bloquée</span>
+                                </li>
+                            </ul>
                         </div>
-                        <p class="box-text">Permet à l'articulation de s'orienter dans un cône et de pivoter légèrement sur elle-même.</p>
-                    </div>
-                    <div class="box spotlight" data-appear="fromBottomSmoothed">
-                        <div class="box-head">
-                            <h3 class="box-title">Fixe</h3>
-                            <p class="box-subtitle">IKFixedConstraint</p>
-                        </div>
-                        <p class="box-text">Bloque l'articulation dans sa position de repos.</p>
+
                     </div>
                 </div>
 
-                <!-- Swing Twist Constraint Screenshots -->
-                <div class="block is-close">
+                <!-- Block 2.2: Solvers -->
+                <div class="block" id="solvers">
+                    <div data-appear="fromBottomSmoothed">
+                        <h3 class="block-title"><span class="block-index">2.2</span>Les trois solveurs</h3>
+                        <p class="prose">
+                            Le solveur peut s'appuyer sur trois méthodes de calcul différentes, toutes implémentées from scratch.
+                            La méthode se change directement depuis l'inspecteur, sans modifier la scène ni la chaîne d'articulations.
+                        </p>
+                    </div>
+
+                    <!-- Solver Boxes + Comparison -->
+                    <div class="split">
+
+                        <!-- Solver Boxes (one per row): name + how the algorithm works -->
+                        <div class="grid cols-1" style="--grid-gap: 1.5rem" data-appear-stagger="150">
+                            <div class="box spotlight" data-appear="fromLeftSmoothed">
+                                <div class="box-head"><h4 class="box-title">CCD</h4></div>
+                                <p class="box-text">
+                                    Ajuste chaque articulation une par une, de la fin vers la base, pour orienter l'extrémité vers la cible.
+                                </p>
+                            </div>
+                            <div class="box spotlight" data-appear="fromLeftSmoothed">
+                                <div class="box-head"><h4 class="box-title">Jacobien</h4></div>
+                                <p class="box-text">
+                                    Utilise une matrice de dérivées pour déplacer toutes les articulations en même temps, par petits pas, jusqu'à la cible.
+                                </p>
+                            </div>
+                            <div class="box spotlight" data-appear="fromLeftSmoothed">
+                                <div class="box-head"><h4 class="box-title">FABRIK</h4></div>
+                                <p class="box-text">
+                                    Déplace directement les articulations vers la cible puis vers la base, en gardant la longueur des segments, sans calculer d'angles.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Solvers Comparison -->
+                        <figure class="media-figure" data-appear="fromRightSmoothed">
+                            <div class="media-frame">
+                                <img src="../../assets/projects/inverse-kinematics-unity/images/solvers-comparison.gif" width="800" height="450" loading="lazy"
+                                     alt="Les trois bras CCD, Jacobienne et FABRIK suivent la même cible">
+                            </div>
+                            <figcaption>Trois bras identiques, un solveur chacun, qui suivent la même cible.</figcaption>
+                        </figure>
+                    </div>
+                </div>
+
+                <!-- Block 2.3: Joint Constraints -->
+                <div class="block" id="constraints">
+                    <div data-appear="fromBottomSmoothed">
+                        <h3 class="block-title"><span class="block-index">2.3</span>Contraintes articulaires</h3>
+                        <p class="prose">
+                            Sans contraintes, une articulation peut tourner librement et se plier de manière irréaliste.
+                            Chaque articulation peut donc recevoir une contrainte qui limite ses rotations.
+                            Elle se règle directement dans l'inspecteur et peut être visualisée dans la scène.
+                        </p>
+                    </div>
+
+                    <!-- Constraint Boxes -->
+                    <div class="grid cols-3" data-appear-stagger="150">
+                        <div class="box spotlight" data-appear="fromBottomSmoothed">
+                            <div class="box-head">
+                                <h4 class="box-title">Charnière</h4>
+                                <p class="box-subtitle">IKHingeConstraint</p>
+                            </div>
+                            <p class="box-text">Limite la rotation à un seul axe, entre deux angles.</p>
+                        </div>
+                        <div class="box spotlight" data-appear="fromBottomSmoothed">
+                            <div class="box-head">
+                                <h4 class="box-title">Rotule</h4>
+                                <p class="box-subtitle">IKSwingTwistConstraint</p>
+                            </div>
+                            <p class="box-text">Permet à l'articulation de s'orienter dans un cône et de pivoter légèrement sur elle-même.</p>
+                        </div>
+                        <div class="box spotlight" data-appear="fromBottomSmoothed">
+                            <div class="box-head">
+                                <h4 class="box-title">Fixe</h4>
+                                <p class="box-subtitle">IKFixedConstraint</p>
+                            </div>
+                            <p class="box-text">Bloque l'articulation dans sa position de repos.</p>
+                        </div>
+                    </div>
+
+                    <!-- Swing Twist Constraint Screenshots -->
                     <figure class="media-figure" data-appear="fromBottomSmoothed">
                         <!-- Note: Columns follow the image widths so both frames get the same height -->
                         <div class="grid cols-custom" style="--grid-columns: minmax(0, 706fr) minmax(0, 1192fr); --grid-gap: 1.5rem">
@@ -448,7 +430,7 @@
 
             <!-- Background -->
             <div class="section-background">
-                <div class="bg-fx-glow" style="--fx-x: 110%; --fx-y: 80%; --fx-rx: 85%; --fx-ry: 70%; --fx-intensity: 20%"></div>
+                <div class="bg-fx-glow" style="--fx-x: 110%; --fx-y: 80%; --fx-rx: 85%; --fx-ry: 70%; --fx-intensity: 15%"></div>
             </div>
 
             <!-- Section Container -->
@@ -456,7 +438,7 @@
 
                 <!-- Section Head -->
                 <div class="section-head" data-appear="fromBottom">
-                    <span class="eyebrow">// 05. Compétences</span>
+                    <span class="eyebrow">// 03. Compétences</span>
                     <h2 class="text-gradient">Compétences mises en œuvre</h2>
                     <p class="prose">
                         Ce projet m'a permis de mettre en œuvre un large éventail de compétences, des mathématiques 3D derrière 

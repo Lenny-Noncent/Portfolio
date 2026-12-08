@@ -15,10 +15,10 @@
         <!-- Head: Back button (from left) then Project name (from bottom), same as all-projects-page -->
         <div class="section-head project-overview-head" data-appear="default" data-appear-stagger="150">
 
-            <!-- Back Button (fallback href set by project-overview.js, used if there is no previous page) -->
+            <!-- Back Button (data-back-history: goes back in history, fallback href set by project-overview.js if there is no previous page) -->
             <!-- Note: Appear is on a wrapper, otherwise its kept translate would block the button hover lift -->
             <div data-appear="fromLeft">
-                <a class="btn btn-ghost btn-back">
+                <a class="btn btn-ghost btn-back" data-back-history>
                     <i class="fa-solid fa-arrow-left"></i>
                     Retour
                 </a>

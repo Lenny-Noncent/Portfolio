@@ -10,10 +10,10 @@
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>The Name I Wear | Lenny Noncent</title>
-    
+
     <!-- Link to fontawesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" 
-    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
     crossorigin="anonymous" referrerpolicy="no-referrer"/>
 
     <!-- Link for google fonts -->
@@ -27,8 +27,23 @@
 </head>
 
 <!-- ########################################################################################## -->
+<!-- //////////////////////////////////////// TEMPLATES /////////////////////////////////////// -->
+<!-- ########################################################################################## -->
+
+<!-- Navigation links (sections of this page) -->
+<template id="navigation-template">
+    <a href="#top-marker">Projet</a>
+    <a href="#interaction-inspection-marker">Interaction &amp; inspection</a>
+    <a href="#train-marker">Train</a>
+    <a href="#tools-marker">Outils</a>
+    <a href="#skills-marker">Compétences</a>
+</template>
+
+<!-- ########################################################################################## -->
 <!-- ////////////////////////////////////////// BODY ////////////////////////////////////////// -->
 <!-- ########################################################################################## -->
+
+<!-- Note: Media files are in assets/projects/the-name-i-wear/ -->
 
 <body>
     <!-- Top Marker -->
@@ -50,6 +65,382 @@
         <!-- Project overview placeholder: background + content come from components/projects/project-overview.html -->
         <!-- Note: Filled from projects-data.js, id = this file name -->
         <div class="section is-top" id="project-overview-placeholder"></div>
+
+        <!--=======================================-->
+        <!-- SECTION: INTERACTION AND INSPECTION -->
+        <!--=======================================-->
+        <div id="interaction-inspection-marker"></div>
+        <div class="section project-section">
+
+            <!-- Background -->
+            <div class="section-background">
+                <div class="bg-fx-glow" style="--fx-x: -10%; --fx-y: 30%; --fx-rx: 70%; --fx-ry: 35%; --fx-intensity: 15%"></div>
+                <div class="bg-fx-glow" style="--fx-x: 110%; --fx-y: 75%; --fx-rx: 60%; --fx-ry: 35%; --fx-intensity: 15%"></div>
+            </div>
+
+            <!-- Section Container -->
+            <div class="section-container">
+
+                <!-- Section Head -->
+                <div class="section-head" data-appear="fromBottom">
+                    <span class="eyebrow">// 01. Interaction</span>
+                    <h2 class="text-gradient">Interaction et inspection</h2>
+                    <p class="prose">
+                        L'enquête du jeu repose sur les objets qui entourent le joueur. Il doit pouvoir ramasser une lettre, ouvrir un tiroir
+                        ou examiner un indice de près. Pour ce faire, j'ai conçu deux systèmes complémentaires. Le <strong>système d'interaction</strong>
+                        lui permet d'utiliser les objets du décor, tandis que le <strong>système d'inspection</strong> sert à les observer en détail.
+                        L'équipe a ensuite pu s'appuyer sur les deux pour créer ses énigmes.
+                    </p>
+                </div>
+
+                <!-- Block 1.1: Interaction System -->
+                <div class="block" id="interaction-system">
+                    <!-- Intro + Media (grid, not split: the media starts at the block title instead of being centered) -->
+                    <div class="grid cols-2" style="--grid-gap: 4rem" data-appear-stagger="150">
+                        <div data-appear="fromLeftSmoothed">
+                            <h3 class="block-title"><span class="block-index">1.1</span>Le système d'interaction</h3>
+                            <p class="prose">
+                                Le système d'interaction fait le lien entre le joueur et le décor. Il repose sur deux composants : le Trace Interactor,
+                                placé sur le joueur, et l'Interactable, à ajouter sur <strong>n'importe quel objet</strong> pour le rendre interactif.
+                                L'Interactable envoie des événements à chaque étape, comme <code>OnStartFocus</code> lorsque l'objet est visé ou <code>OnStartInteraction</code>
+                                lorsque le joueur l'utilise. Il suffit ensuite de définir ce qui se passe à chacun de ces événements, en Blueprint comme en C++.
+                            </p>
+                        </div>
+
+                        <figure class="media-figure" data-appear="fromRightSmoothed">
+                            <div class="media-frame">
+                                <img src="../../assets/projects/the-name-i-wear/images/interaction-highlight.gif" width="800" height="450" loading="lazy"
+                                     alt="Mise en évidence des objets visés par le joueur">
+                            </div>
+                            <figcaption>Les objets sont mis en évidence lorsque le joueur les vise.</figcaption>
+                        </figure>
+                    </div>
+
+                    <!-- Components -->
+                    <div class="box spotlight" data-appear="fromBottomSmoothed">
+                        <h4 class="eyebrow">Composants du système d'interaction</h4>
+                        <ol class="pipeline">
+                            <li class="pipeline-step tile">
+                                <span class="icon-badge">01</span>
+                                <span class="pipeline-step-name">Trace Interactor</span>
+                                <span class="pipeline-step-description">
+                                    Cherche l'objet que le joueur regarde et déclenche l'interaction lorsqu'il le demande.
+                                </span>
+                            </li>
+                            <li class="pipeline-step tile">
+                                <span class="icon-badge">02</span>
+                                <span class="pipeline-step-name">Interactable</span>
+                                <span class="pipeline-step-description">
+                                    Rend un objet interactif, le met en évidence lorsqu'il est visé et prévient le jeu quand il est utilisé.
+                                </span>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <p class="prose" data-appear="fromBottomSmoothed">
+                        Pour savoir quel objet le joueur regarde, on trace en général une simple ligne depuis la caméra. Mais avec un petit
+                        objet, le moindre écart de visée suffit à le manquer. Le système fait donc glisser une sphère le long du regard : son
+                        trajet forme une capsule qui <strong>élargit la zone de détection</strong> et rend la <strong>visée bien plus confortable</strong>.
+                    </p>
+
+                    <!-- Diagram: Ray vs Sphere -->
+                    <div class="box spotlight" data-appear="fromBottomSmoothed">
+                        <h4 class="eyebrow">Schéma : même regard, deux méthodes</h4>
+                        <div class="grid" style="--grid-min: 24rem; --grid-gap: 3rem">
+                            <figure class="diagram">
+                                <img src="../../assets/projects/the-name-i-wear/diagrams/interaction-ray.svg" width="560" height="403"
+                                     alt="Une ligne fine passe au-dessus d'un petit objet">
+                                <figcaption>Ligne fine : l'objet est manqué de peu</figcaption>
+                            </figure>
+                            <figure class="diagram">
+                                <img src="../../assets/projects/the-name-i-wear/diagrams/interaction-sphere.svg" width="560" height="403"
+                                     alt="Une sphère glisse du départ à l'arrivée en formant une capsule qui touche le même objet">
+                                <figcaption>Sphère balayée en capsule : l'objet est détecté</figcaption>
+                            </figure>
+                        </div>
+                        <ul class="legend">
+                            <li style="--swatch: var(--color-text)">Caméra et objet</li>
+                            <li style="--swatch: var(--color-accent-secondary)">Zone de détection</li>
+                            <li style="--swatch: var(--color-accent-primary)">Point de contact</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Block 1.2: Inspection System -->
+                <div class="block" id="inspection-system">
+                    <!-- Intro + Media (grid, not split: the media starts at the block title instead of being centered) -->
+                    <div class="grid cols-2" style="--grid-gap: 4rem" data-appear-stagger="150">
+                        <div data-appear="fromLeftSmoothed">
+                            <h3 class="block-title"><span class="block-index">1.2</span>Le système d'inspection</h3>
+                            <p class="prose">
+                                Lorsqu'un indice demande d'être observé de plus près, le système d'inspection prend le relais. Le joueur peut alors
+                                faire tourner l'objet dans tous les sens et zoomer pour en lire les détails.
+                            </p>
+                            <p class="prose">
+                                Durant l'inspection, l'objet est retiré du décor et placé face à une caméra qui lui est dédiée.
+                                Basée sur la Scene Capture d'Unreal, cette caméra <strong>ne capture que l'objet</strong>, sans le reste du décor. Il peut ainsi
+                                être affiché par-dessus le jeu et examiné de près, sans perdre en qualité de texture.
+                            </p>
+                        </div>
+
+                        <figure class="media-figure" data-appear="fromRightSmoothed">
+                            <div class="media-frame">
+                                <img src="../../assets/projects/the-name-i-wear/images/inspection-view.gif" width="800" height="450" loading="lazy"
+                                     alt="Inspection d'un objet en jeu">
+                            </div>
+                            <figcaption>Une fois au premier plan, l'objet se manipule librement.</figcaption>
+                        </figure>
+                    </div>
+
+                    <!-- Components -->
+                    <div class="box spotlight" data-appear="fromBottomSmoothed">
+                        <h4 class="eyebrow">Composants du système d'inspection</h4>
+                        <ol class="pipeline">
+                            <li class="pipeline-step tile">
+                                <span class="icon-badge">01</span>
+                                <span class="pipeline-step-name">Inspection</span>
+                                <span class="pipeline-step-description">
+                                    Ouvre la vue d'inspection, puis transmet les rotations et le zoom demandés par le joueur.
+                                </span>
+                            </li>
+                            <li class="pipeline-step tile">
+                                <span class="icon-badge">02</span>
+                                <span class="pipeline-step-name">Inspected Actor Handler</span>
+                                <span class="pipeline-step-description">
+                                    Isole l'objet du décor pour l'afficher au premier plan, puis le remet à sa place.
+                                </span>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <p class="prose" data-appear="fromBottomSmoothed">
+                        Comme les objets n'ont pas forcément la même taille, ils ne peuvent pas tous être affichés de la même façon : sans
+                        ajustement, une clé paraîtrait minuscule et un livre déborderait de l'écran. Le système mesure donc chaque objet à l'aide
+                        de sa <strong>bounding box</strong>, la boîte invisible qui l'englobe. La longueur de sa diagonale indique de combien
+                        agrandir ou réduire l'objet pour qu'il s'affiche toujours à la bonne taille.
+                    </p>
+
+                    <!-- Diagram: Automatic Scale -->
+                    <div class="box spotlight" data-appear="fromBottomSmoothed">
+                        <h4 class="eyebrow">Schéma : mise à l'échelle automatique</h4>
+                        <figure class="diagram">
+                            <img src="../../assets/projects/the-name-i-wear/diagrams/inspection-scale.svg" width="1000" height="520" style="max-width: 68rem"
+                                 alt="Une clé et un livre posés sur une table sont affichés à la même taille dans la vue d'inspection, la clé agrandie et le livre réduit">
+                        </figure>
+                        <ul class="legend">
+                            <li style="--swatch: var(--color-text)">Objet inspecté</li>
+                            <li style="--swatch: var(--color-accent-primary)">Bounding box</li>
+                            <li style="--swatch: var(--color-accent-secondary)">Diagonale mesurée et taille d'inspection</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!--================-->
+        <!-- SECTION: TRAIN -->
+        <!--================-->
+        <div id="train-marker"></div>
+        <div class="section project-section">
+
+            <!-- Background -->
+            <div class="section-background">
+                <div class="bg-fx-glow" style="--fx-x: -10%; --fx-y: 70%; --fx-rx: 70%; --fx-ry: 60%; --fx-intensity: 15%"></div>
+            </div>
+
+            <!-- Section Container -->
+            <div class="section-container">
+
+                <!-- Section Head + Train (both paragraphs next to the GIF) -->
+                <div class="split" data-appear-stagger="150">
+                    <div class="section-head" data-appear="fromBottom">
+                        <span class="eyebrow">// 02. Train</span>
+                        <h2 class="text-gradient">Le train</h2>
+                        <p class="prose">
+                            Au fil de l'enquête, le joueur découvre un train qu'il peut piloter depuis une maquette pour résoudre une énigme.
+                            J'ai développé son déplacement, ainsi qu'un outil qui <strong>génère les rails</strong> à partir d'une spline tracée dans
+                            l'éditeur. Il suffit de modifier cette courbe pour changer le trajet du train à tout moment.
+                        </p>
+                        <p class="prose">
+                            Pour construire la voie, l'outil s'appuie sur le système de Spline Mesh d'Unreal. Il place le modèle 3D
+                            du rail bout à bout le long de la spline, en le déformant pour qu'il suive les virages. Le train suit ensuite cette même
+                            spline, et ses wagons s'y placent l'un derrière l'autre.
+                        </p>
+                    </div>
+
+                    <figure class="media-figure" data-appear="fromRightSmoothed">
+                        <div class="media-frame">
+                            <img src="../../assets/projects/the-name-i-wear/images/train-model.gif" width="800" height="450" loading="lazy"
+                                 alt="Le train circule sur les rails de la maquette">
+                        </div>
+                        <figcaption>Depuis la maquette, le joueur pilote le train le long de la voie.</figcaption>
+                    </figure>
+                </div>
+
+            </div>
+        </div>
+
+        <!--=======================-->
+        <!-- SECTION: EDITOR TOOLS -->
+        <!--=======================-->
+        <div id="tools-marker"></div>
+        <div class="section project-section">
+
+            <!-- Background -->
+            <div class="section-background">
+                <div class="bg-fx-glow" style="--fx-x: 110%; --fx-y: 40%; --fx-rx: 60%; --fx-ry: 45%; --fx-intensity: 15%"></div>
+            </div>
+
+            <!-- Section Container -->
+            <div class="section-container">
+
+                <!-- Section Head -->
+                <div class="section-head" data-appear="fromBottom">
+                    <span class="eyebrow">// 03. Outils</span>
+                    <h2 class="text-gradient">Outils d'éditeur</h2>
+                    <p class="prose">
+                        En plus de l'outil de rails, j'ai développé plusieurs outils intégrés à l'éditeur d'Unreal Engine.
+                        Leur but est de faire gagner du temps à l'équipe et de garder un projet sain, ce qui compte beaucoup lorsqu'on
+                        travaille avec 21 personnes.
+                    </p>
+                </div>
+
+                <!-- Block 3.1: Asset Naming Tool -->
+                <div class="block" id="naming-tool">
+
+                    <!-- Note: Grid, not split: the screenshot starts at the block title; narrower image column (tall screenshot) -->
+                    <div class="grid cols-custom" style="--grid-columns: minmax(0, 3fr) minmax(0, 2fr); --grid-gap: 4rem" data-appear-stagger="150">
+                        <div data-appear="fromLeftSmoothed">
+                            <h3 class="block-title"><span class="block-index">3.1</span>Le nommage automatique des assets</h3>
+                            <p class="prose">
+                                Dans un projet partagé par toute une équipe, des noms d'assets cohérents permettent de s'y retrouver rapidement.
+                                Pour ce faire, j'ai conçu un outil qui ajoute une fenêtre à l'éditeur, listant chaque type d'asset avec sa
+                                <strong>règle de nommage</strong>, c'est-à-dire son préfixe et son suffixe.
+                            </p>
+                            <p class="prose">
+                                N'importe quel membre de l'équipe peut ainsi ajouter ou modifier une règle, puis
+                                renommer automatiquement un asset <strong>en un seul clic</strong>.
+                            </p>
+                        </div>
+
+                        <figure class="media-figure" data-appear="fromRightSmoothed">
+                            <div class="media-frame">
+                                <img src="../../assets/projects/the-name-i-wear/images/asset-naming-tool.png" width="936" height="562" loading="lazy"
+                                     alt="Fenêtre de l'outil de nommage listant les types d'assets avec leur préfixe et leur suffixe">
+                            </div>
+                            <figcaption>Les règles sont classées par catégorie et modifiables directement depuis l'éditeur.</figcaption>
+                        </figure>
+                    </div>
+                </div>
+
+                <!-- Block 3.2: Level Design Tools -->
+                <div class="block" id="level-tools">
+                    <div data-appear="fromBottomSmoothed">
+                        <h3 class="block-title"><span class="block-index">3.2</span>Des outils pour le level design</h3>
+                        <p class="prose">
+                            J'ai également conçu deux outils dédiés au level design. Tous les deux s'appuient sur le
+                            système de spline d'Unreal Engine, ce qui les rend faciles à manipuler directement dans le niveau.
+                        </p>
+                    </div>
+
+                    <!-- Tool Boxes -->
+                    <div class="grid cols-2" data-appear-stagger="150">
+                        <div class="box spotlight" data-appear="fromBottomSmoothed">
+                            <div class="box-head"><h4 class="box-title">Mesure de distances</h4></div>
+                            <p class="box-text">
+                                Cet outil mesure la distance entre deux points ou le long d'une suite de points, en ligne droite comme en courbe.
+                                Les level designers peuvent ainsi vérifier rapidement l'échelle d'un niveau, comme la longueur d'un couloir
+                                ou d'un parcours, sans quitter l'éditeur.
+                            </p>
+                        </div>
+                        <div class="box spotlight" data-appear="fromBottomSmoothed">
+                            <div class="box-head"><h4 class="box-title">Génération de câbles</h4></div>
+                            <p class="box-text">
+                                Cet outil génère procéduralement un câble le long d'une spline, avec un embout personnalisable à chaque extrémité.
+                                Il suffit de déplacer les points de la courbe pour ajuster le câble, au lieu de le modéliser à la main
+                                pour chaque situation.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!--=================-->
+        <!-- SECTION: SKILLS -->
+        <!--=================-->
+        <div id="skills-marker"></div>
+        <div class="section project-section">
+
+            <!-- Background -->
+            <div class="section-background">
+                <div class="bg-fx-glow" style="--fx-x: -10%; --fx-y: 80%; --fx-rx: 85%; --fx-ry: 70%; --fx-intensity: 15%"></div>
+            </div>
+
+            <!-- Section Container -->
+            <div class="section-container">
+
+                <!-- Section Head -->
+                <div class="section-head" data-appear="fromBottom">
+                    <span class="eyebrow">// 04. Compétences</span>
+                    <h2 class="text-gradient">Compétences mises en œuvre</h2>
+                    <p class="prose">
+                        Ce projet m'a permis de concevoir des systèmes de gameplay complets, de leur code en C++ jusqu'à leur utilisation
+                        en Blueprint. Il m'a surtout appris à les rendre assez simples et solides pour que toute une équipe puisse s'appuyer
+                        dessus au quotidien.
+                    </p>
+                </div>
+
+                <!-- Skill Boxes -->
+                <div class="grid cols-3" data-appear-stagger="120">
+                    <div class="box spotlight" data-appear="zoom">
+                        <span class="icon-badge"><i class="fa-solid fa-gamepad"></i></span>
+                        <div class="box-head"><h3 class="box-title">Gameplay</h3></div>
+                        <p class="box-text">
+                            Interaction, inspection d'objets, déplacement d'un train le long de rails.
+                        </p>
+                    </div>
+                    <div class="box spotlight" data-appear="zoom">
+                        <span class="icon-badge"><i class="fa-solid fa-sitemap"></i></span>
+                        <div class="box-head"><h3 class="box-title">Architecture</h3></div>
+                        <p class="box-text">
+                            Composants réutilisables, communication par événements, données séparées du code.
+                        </p>
+                    </div>
+                    <div class="box spotlight" data-appear="zoom">
+                        <span class="icon-badge"><i class="fa-solid fa-code"></i></span>
+                        <div class="box-head"><h3 class="box-title">C++ et Blueprint</h3></div>
+                        <p class="box-text">
+                            Systèmes écrits en C++, réactions programmables en Blueprint, Enhanced Input, Gameplay Tags.
+                        </p>
+                    </div>
+                    <div class="box spotlight" data-appear="zoom">
+                        <span class="icon-badge"><i class="fa-solid fa-cube"></i></span>
+                        <div class="box-head"><h3 class="box-title">Mathématiques 3D</h3></div>
+                        <p class="box-text">
+                            Détection par sphère projetée, mise à l'échelle automatique, déplacement le long d'une courbe.
+                        </p>
+                    </div>
+                    <div class="box spotlight" data-appear="zoom">
+                        <span class="icon-badge"><i class="fa-solid fa-screwdriver-wrench"></i></span>
+                        <div class="box-head"><h3 class="box-title">Outils d'éditeur</h3></div>
+                        <p class="box-text">
+                            Nommage automatique des assets, construction des rails, génération de câbles, mesure de distances.
+                        </p>
+                    </div>
+                    <div class="box spotlight" data-appear="zoom">
+                        <span class="icon-badge"><i class="fa-solid fa-user-group"></i></span>
+                        <div class="box-head"><h3 class="box-title">Travail d'équipe</h3></div>
+                        <p class="box-text">
+                            Production à 21 personnes, gestion de versions avec Perforce, systèmes partagés.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
 
     </main>
 

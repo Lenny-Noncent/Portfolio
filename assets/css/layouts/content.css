@@ -16,6 +16,13 @@
     --block-gap: 4rem;
 }
 
+/* Note: .section-head already has a bottom padding */
+.section-head + .block {
+
+    /* Variables */
+    --block-gap: 4rem;
+}
+
 /* Space between the stacked parts of a block (not in a split: grid items stay aligned) */
 .block:not(.split) > * + * {
 

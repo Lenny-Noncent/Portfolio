@@ -10,12 +10,13 @@ export const projects = [
         id: "the-name-i-wear",
         name: "The Name I Wear",
         year: 2026,
-        image: "assets/images/poster-passworld.jpg",
+        image: "assets/projects/the-name-i-wear/poster.jpg",
         video: "https://youtu.be/bF5x32yIQSA?si=I9-NzxNSe7HVdgWe",
-        description: `Incarnez un <strong>espion</strong> dans un <strong>jeu d’énigmes narratif</strong> à la première personne. 
-        <strong>Écrire un nom</strong> permet d’en <strong>prendre l’identité</strong>. Explorez un riad, rassemblez des indices 
-        et découvrez la vérité. Sans stylo, <strong>détournez l’environnement</strong> de manière créative et 
-        inattendue pour former des noms et changer d’identité.`,
+        description: `Un <strong>jeu d'énigmes narratif</strong> à la première personne, dans lequel le joueur incarne un 
+        espion capable de prendre l'identité d'une personne en <strong>écrivant son nom</strong>. Sans stylo, il doit explorer 
+        un riad, rassembler des indices et détourner l'environnement pour former ces noms. Pour rendre cela possible, j'ai 
+        développé plusieurs <strong>systèmes au cœur du gameplay</strong>, ainsi que des <strong>outils d'éditeur</strong> 
+        pour faciliter le travail de l'équipe.`,
         teamSize: 21,
         duration: "9 mois",
         language: "C++",
@@ -33,7 +34,7 @@ export const projects = [
         id: "inverse-kinematics-unity",
         name: "Inverse Kinematics",
         year: 2025,
-        image: "assets/images/poster-inverse-kinematic.jpg",
+        image: "assets/projects/inverse-kinematics-unity/poster.jpg",
         description: `Un framework d'<strong>Inverse Kinematics</strong> codé from scratch sous Unity, avec trois solveurs 
         interchangeables (<strong>CCD</strong>, <strong>FABRIK</strong>, <strong>Jacobienne</strong>) et un système de 
         contraintes articulaires. Pour le mettre à l'épreuve, j'ai conçu une <strong>araignée robotique entièrement procédurale</strong> : 
@@ -51,7 +52,7 @@ export const projects = [
         id: "echo-of-gods",
         name: "Echo of Gods",
         year: 2025,
-        image: "assets/images/poster-echo-of-gods.jpg",
+        image: "assets/projects/echo-of-gods/poster.jpg",
         description: `Incarnez la <strong>déesse Brigid</strong> et parcourez les terres pictes d'Écosse à la 
         recherche de <strong>notes de musique</strong> disséminées dans le monde. Combinez-les et jouez-les 
         grâce à votre <strong>instrument</strong> pour ouvrir des passages et résoudre de nombreux <strong>puzzles</strong>.`,
@@ -76,7 +77,7 @@ export const projects = [
     {
         id: "unreal-platformer",
         name: "Unreal Platformer",
-        image: "assets/images/poster-unreal-platformer.jpg",
+        image: "assets/projects/unreal-platformer/poster.jpg",
         description: `Incarnez un <strong>espion</strong> dans un <strong>jeu d’énigmes narratif</strong> à la première personne. 
         <strong>Écrire un nom</strong> permet d’en <strong>prendre l’identité</strong>. Explorez un riad, rassemblez des indices 
         et découvrez la vérité. Sans stylo, <strong>détournez l’environnement</strong> de manière créative et 
@@ -93,7 +94,7 @@ export const projects = [
     {
         id: "project-2023-02",
         name: "Geo Storm",
-        image: "assets/images/poster-passworld.jpg",
+        image: "assets/projects/the-name-i-wear/poster.jpg",
         description: `Incarnez un <strong>espion</strong> dans un <strong>jeu d’énigmes narratif</strong> à la première personne. 
         <strong>Écrire un nom</strong> permet d’en <strong>prendre l’identité</strong>. Explorez un riad, rassemblez des indices 
         et découvrez la vérité. Sans stylo, <strong>détournez l’environnement</strong> de manière créative et 
@@ -107,7 +108,7 @@ export const projects = [
     {
         id: "project-2023-02",
         name: "Geo Storm",
-        image: "assets/images/poster-passworld.jpg",
+        image: "assets/projects/the-name-i-wear/poster.jpg",
         description: `Incarnez un <strong>espion</strong> dans un <strong>jeu d’énigmes narratif</strong> à la première personne. 
         <strong>Écrire un nom</strong> permet d’en <strong>prendre l’identité</strong>. Explorez un riad, rassemblez des indices 
         et découvrez la vérité. Sans stylo, <strong>détournez l’environnement</strong> de manière créative et 

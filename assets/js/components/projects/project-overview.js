@@ -51,7 +51,7 @@ export async function initProjectOverview(project) {
 
     // Start effects on injected content
     // Note: Content is injected asynchronously, so the global initAppear() may have already run
-    initBackButtons(`#${PLACEHOLDER_ID} .btn-back`);
+    initBackButtons(`#${PLACEHOLDER_ID} [data-back-history]`);
     initSpotlight(`#${PLACEHOLDER_ID} .spotlight`);
     initAppear(placeholder);
 }
